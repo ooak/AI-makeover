@@ -3,8 +3,16 @@ import type { Product, RoomDimensions } from '../types';
 
 const API_KEY = process.env.API_KEY;
 
-if (!API_KEY) {
-  throw new Error("API_KEY environment variable not set.");
+// Validate API key is set and not a placeholder
+if (!API_KEY || API_KEY === 'PLACEHOLDER_API_KEY' || API_KEY.trim() === '') {
+  throw new Error(
+    "Google Gemini API key not configured. " +
+    "Please follow these steps:\n" +
+    "1. Get a free API key from Google AI Studio: https://aistudio.google.com/app/apikey\n" +
+    "2. Create/update .env.local file in the project root\n" +
+    "3. Add: GEMINI_API_KEY=your_actual_api_key_here\n" +
+    "4. Restart the development server"
+  );
 }
 
 const ai = new GoogleGenAI({ apiKey: API_KEY });
