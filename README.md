@@ -14,7 +14,20 @@ View your app in AI Studio: https://ai.studio/apps/temp/1
 
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+   ```bash
+   npm install
+   ```
+
+2. **Configure your Gemini API Key:**
+   - Get a free API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+   - Open [.env.local](.env.local) in your project root
+   - Replace `PLACEHOLDER_API_KEY` with your actual API key:
+     ```
+     GEMINI_API_KEY=your_actual_api_key_here
+     ```
+   - **Important:** Never commit your actual API key to version control
+
 3. Run the app:
-   `npm run dev`
+   ```bash
+   npm run dev
+   ```
